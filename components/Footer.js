@@ -1,10 +1,12 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { Link } from 'expo-router';
+import { Link, usePathname } from 'expo-router';
 import Container from './Container';
 import { NAV_LINKS } from './Header';
 import { colors, fonts } from '../constants/theme';
 
 export default function Footer() {
+  const pathname = usePathname();
+
   return (
     <View style={styles.footer}>
       <Container style={styles.inner}>
@@ -14,7 +16,8 @@ export default function Footer() {
             © 2026 PregnancyBuddy · PregnancyBuddy vervangt geen medische zorg. Noodgeval: bel 112.
           </Text>
           <View style={styles.nav} accessibilityRole="navigation">
-            {NAV_LINKS.filter((l) => l.href !== '/').map((link) => (
+            {/* alle pagina's behalve de huidige */}
+            {NAV_LINKS.filter((l) => l.href !== pathname).map((link) => (
               <Link key={link.href} href={link.href} style={styles.small}>
                 {link.label}
               </Link>

@@ -1,29 +1,6 @@
-import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import useCountUp, { dots } from '../../hooks/useCountUp';
 import { colors, fonts } from '../../constants/theme';
-
-// 60543 -> "60.543"
-const dots = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-
-// Laat de cijfers optellen (k gaat van 0 naar 1) zodra "start" true is.
-function useCountUp(start, duration = 1800) {
-  const [k, setK] = useState(0);
-
-  useEffect(() => {
-    if (!start) return undefined;
-    let frame;
-    const t0 = Date.now();
-    const step = () => {
-      const x = Math.min(1, (Date.now() - t0) / duration);
-      setK(1 - Math.pow(1 - x, 3)); // ease-out
-      if (x < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(frame);
-  }, [start]);
-
-  return k;
-}
 
 export default function Stats({ start }) {
   const k = useCountUp(start);
