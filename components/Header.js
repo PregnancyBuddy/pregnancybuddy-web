@@ -87,6 +87,7 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
   },
   nav: {
+    maxWidth: '100%', // anders loopt het menu op gsm buiten het scherm
     flexDirection: 'row',
     flexWrap: 'wrap',
     columnGap: 26,

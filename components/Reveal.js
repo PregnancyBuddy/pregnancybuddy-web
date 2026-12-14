@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Animated, Platform } from 'react-native';
+import { Animated, Platform, View } from 'react-native';
 
 // ------------------------------------------------------------------
 // Laat secties verschijnen wanneer je ernaartoe scrolt.
@@ -77,12 +77,27 @@ export function useOnVisible(onVisible, ownWatcher) {
   };
 }
 
+// Gewone View die onVisible oproept zodra hij in beeld komt (zonder animatie)
+export function VisibleView({ onVisible, style, children }) {
+  const onLayout = useOnVisible(onVisible);
+  return (
+    <View style={style} onLayout={onLayout}>
+      {children}
+    </View>
+  );
+}
+
 const useNative = Platform.OS !== 'web';
 
-export default function Reveal({ style, children }) {
+// onLayout (optioneel) krijg je ook door, bv. om de positie te onthouden
+export default function Reveal({ style, children, onLayout: onLayoutProp }) {
   const anim = useRef(new Animated.Value(0)).current;
   const [shown, setShown] = useState(false);
-  const onLayout = useOnVisible(() => setShown(true));
+  const onVisibleLayout = useOnVisible(() => setShown(true));
+  const onLayout = (e) => {
+    onVisibleLayout(e);
+    if (onLayoutProp) onLayoutProp(e);
+  };
 
   useEffect(() => {
     if (shown) {
