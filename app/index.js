@@ -30,11 +30,11 @@ const STEPS = [
 
 const TEAM = [
   { i: 'MA', bg: '#7B68C4', fg: '#FFFFFF' },
-  { i: 'R', bg: '#E37FAE', fg: colors.navy },
-  { i: 'A', bg: '#5FBFA9', fg: colors.navy },
-  { i: 'I', bg: '#2E1F55', fg: '#FFFFFF' },
-  { i: 'H', bg: '#A897E0', fg: colors.navy },
-  { i: 'I', bg: '#F2A9CB', fg: colors.navy },
+  { i: 'RA', bg: '#E37FAE', fg: colors.navy },
+  { i: 'AZ', bg: '#5FBFA9', fg: colors.navy },
+  { i: 'IC', bg: '#2E1F55', fg: '#FFFFFF' },
+  { i: 'HP', bg: '#A897E0', fg: colors.navy },
+  { i: 'IE', bg: '#F2A9CB', fg: colors.navy },
 ];
 
 export default function HomeScreen() {
