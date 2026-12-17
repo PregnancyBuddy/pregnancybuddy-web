@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { View, Text, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, Image, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 import { Link, useRouter, useLocalSearchParams } from 'expo-router';
 
 import Screen from '../components/Screen';
@@ -29,12 +29,12 @@ const STEPS = [
 ];
 
 const TEAM = [
-  { i: 'MA', bg: '#7B68C4', fg: '#FFFFFF' },
-  { i: 'RA', bg: '#E37FAE', fg: colors.navy },
-  { i: 'AZ', bg: '#5FBFA9', fg: colors.navy },
-  { i: 'IC', bg: '#2E1F55', fg: '#FFFFFF' },
-  { i: 'HP', bg: '#A897E0', fg: colors.navy },
-  { i: 'IE', bg: '#F2A9CB', fg: colors.navy },
+  require('../assets/images/team/marwan.jpg'),
+  require('../assets/images/team/rania.jpg'),
+  require('../assets/images/team/amine.jpg'),
+  require('../assets/images/team/ismael.jpg'),
+  require('../assets/images/team/hassan.jpg'),
+  require('../assets/images/team/ines.jpg'),
 ];
 
 export default function HomeScreen() {
@@ -158,10 +158,8 @@ export default function HomeScreen() {
               <Button title="Ontmoet het team" variant="dark" size="md" onPress={() => router.push('/team')} />
             </View>
             <View style={styles.avatars} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-              {TEAM.map((m, i) => (
-                <View key={i} style={[styles.avatar, { backgroundColor: m.bg, marginLeft: i ? -14 : 0 }]}>
-                  <Text style={[styles.avatarText, { color: m.fg }]}>{m.i}</Text>
-                </View>
+              {TEAM.map((photo, i) => (
+                <Image key={i} source={photo} style={[styles.avatar, { marginLeft: i ? -14 : 0 }]} />
               ))}
             </View>
           </View>
@@ -315,12 +313,6 @@ const styles = StyleSheet.create({
     borderRadius: 32,
     borderWidth: 4,
     borderColor: colors.lilac,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    fontFamily: fonts.bold,
-    fontSize: 20,
   },
 
   // Link-kaarten
