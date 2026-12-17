@@ -1,61 +1,52 @@
-import { useState } from 'react';
-import { View, Text, Pressable, StyleSheet } from 'react-native';
-import Svg, { Path, Rect } from 'react-native-svg';
+import { View, Text, Pressable, Linking, StyleSheet } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
-import Equalizer from './Equalizer';
+import Button from '../Button';
 import { colors, fonts } from '../../constants/theme';
 
+const SOUNDCLOUD = 'https://soundcloud.com/user-896118590';
+
+// Echte afleveringen van "Gezondheid en Wetenschap" op SoundCloud.
+// Aflevering toevoegen? Zet hier een regel bij met de juiste link.
 const EPISODES = [
-  { ep: 1, len: 32, t: 'Zwanger, en nu? De eerste 12 weken' },
-  { ep: 2, len: 41, t: 'Een dag uit het leven van een jonge vroedvrouw' },
-  { ep: 3, len: 36, t: 'Alleen zwanger: hoe bouw je een netwerk?' },
-  { ep: 4, len: 28, t: 'Buddy worden: waarom ik help' },
+  { ep: 54, len: 34, t: 'Medicatie tijdens de zwangerschap', url: `${SOUNDCLOUD}/aflevering-54-medicatie-tijdens-de-zwangerschap` },
+  { ep: 69, len: 27, t: 'Voedingssupplementen', url: `${SOUNDCLOUD}/aflevering-69-voedingssupplementen` },
+  { ep: 59, len: 22, t: 'Eerste hulp bij psychische problemen', url: `${SOUNDCLOUD}/aflevering-59-eerste-hulp-bij-psychische-problemen` },
+  { ep: 79, len: 27, t: 'Kinderen bij de tandarts', url: `${SOUNDCLOUD}/aflevering-79-kinderen-bij-de` },
 ];
 
-function PlayIcon({ playing }) {
-  return (
-    <Svg width={18} height={18} viewBox="0 0 24 24">
-      {playing ? (
-        <>
-          <Rect x="6" y="5" width="4" height="14" rx="1" fill={colors.navy} />
-          <Rect x="14" y="5" width="4" height="14" rx="1" fill={colors.navy} />
-        </>
-      ) : (
-        <Path d="M8 5v14l11-7z" fill={colors.navy} />
-      )}
-    </Svg>
-  );
-}
-
-// Lijst met afleveringen. Er kan er maar één tegelijk "spelen".
-// TODO: echte audio koppelen, nu verandert alleen de knop.
+// Een tik op een aflevering opent precies die aflevering op SoundCloud
 export default function PodcastList() {
-  const [playing, setPlaying] = useState(null);
-
   return (
     <View style={{ gap: 12 }}>
-      {EPISODES.map((p) => {
-        const on = playing === p.ep;
-        return (
-          <View key={p.ep} style={styles.episode}>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={`${on ? 'Pauzeer' : 'Speel'} aflevering ${p.ep}`}
-              onPress={() => setPlaying(on ? null : p.ep)}
-              style={({ pressed }) => [styles.play, pressed && { opacity: 0.8 }]}
-            >
-              <PlayIcon playing={on} />
-            </Pressable>
-            <View style={{ flex: 1 }}>
-              <Text style={styles.meta}>
-                Aflevering {p.ep} · {p.len} min
-              </Text>
-              <Text style={styles.title}>{p.t}</Text>
-            </View>
-            {on && <Equalizer />}
+      {EPISODES.map((p) => (
+        <Pressable
+          key={p.ep}
+          accessibilityRole="link"
+          accessibilityLabel={`Beluister aflevering ${p.ep} op SoundCloud: ${p.t}`}
+          onPress={() => Linking.openURL(p.url)}
+          style={({ pressed }) => [styles.episode, pressed && { backgroundColor: '#47367A' }]}
+        >
+          <View style={styles.play}>
+            <Svg width={18} height={18} viewBox="0 0 24 24">
+              <Path d="M8 5v14l11-7z" fill={colors.navy} />
+            </Svg>
           </View>
-        );
-      })}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.meta}>
+              Aflevering {p.ep} · {p.len} min
+            </Text>
+            <Text style={styles.title}>{p.t}</Text>
+          </View>
+        </Pressable>
+      ))}
+      <Button
+        title="Alle podcasts op SoundCloud"
+        variant="white"
+        size="md"
+        onPress={() => Linking.openURL(SOUNDCLOUD)}
+        style={{ marginTop: 8 }}
+      />
     </View>
   );
 }
@@ -64,11 +55,11 @@ const styles = StyleSheet.create({
   episode: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 16,
+    gap: 14,
     backgroundColor: colors.navy2,
     borderRadius: 22,
     paddingVertical: 16,
-    paddingHorizontal: 20,
+    paddingHorizontal: 14,
   },
   play: {
     width: 52,

@@ -1,20 +1,12 @@
-import { View, Text, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, Pressable, Linking, StyleSheet, useWindowDimensions } from 'react-native';
 
 import Screen from '../components/Screen';
 import Container from '../components/Container';
 import Reveal from '../components/Reveal';
 import PodcastList from '../components/blog/PodcastList';
+import { ARTICLES } from '../constants/articles';
 import { colors, fonts, WIDE } from '../constants/theme';
 import { common } from '../constants/styles';
-
-const ARTICLES = [
-  { tag: 'Eerste trimester', t: 'Misselijk in het begin: wat helpt echt?', d: 'Praktische tips voor elke dag, en wanneer je beter je vroedvrouw belt.', min: 5, bg: colors.lilac, color: colors.purpleText },
-  { tag: 'Ervaringen', t: 'Hoe word je een goede mama?', d: 'Mama’s vertellen wat hen hielp, en wat ze anders zouden doen.', min: 7, bg: colors.pinkBg, color: '#8A3561' },
-  { tag: 'Na de bevalling', t: 'Herstel en borstvoeding: de eerste weken', d: 'Wat normaal is, wat niet, en waar je hulp vindt.', min: 6, bg: colors.mint, color: '#2E5F53' },
-  { tag: 'Zwanger worden', t: 'Zwanger na een vruchtbaarheidsbehandeling', d: 'Waarom de eerste weken soms extra spannend zijn, en wat helpt.', min: 6, bg: colors.blue, color: '#334A66' },
-  { tag: 'Bevalling', t: 'Je ziekenhuistas: de complete checklist', d: 'Voor jou, je partner en je baby.', min: 4, bg: '#F7E7D4', color: '#7A4A1E' },
-  { tag: 'Welzijn', t: 'Postpartumdepressie herkennen', d: 'De signalen, en waar je terechtkunt voor hulp.', min: 6, bg: colors.lilac, color: colors.purpleText },
-];
 
 export default function BlogScreen() {
   const { width } = useWindowDimensions();
@@ -33,7 +25,7 @@ export default function BlogScreen() {
             Kennis geeft <Text style={{ color: colors.purple }}>vertrouwen</Text>
           </Text>
           <Text style={styles.lead}>
-            Lees, luister en leer, in je eigen tempo. Met artikels en onze podcast Buddy Talks.
+            Lees, luister en leer, in je eigen tempo. Met artikels en podcasts over gezondheid.
           </Text>
         </View>
         <Text style={[styles.slogan, wide && { flexShrink: 1 }]}>Luister, leer en voel je minder alleen ♡</Text>
@@ -44,13 +36,13 @@ export default function BlogScreen() {
         <Container>
           <View style={[styles.panel, !wide && styles.panelSmall, styles.podcast, wide && { flexDirection: 'row' }]}>
             <View style={[{ gap: 14 }, wide && { flex: 1 }]}>
-              <Text style={[styles.eyebrow, { color: colors.pinkLight }]}>ONZE PODCAST</Text>
+              <Text style={[styles.eyebrow, { color: colors.pinkLight }]}>PODCAST</Text>
               <Text style={[h2, { color: colors.white }]} accessibilityRole="header">
-                Buddy Talks
+                Gezondheid en Wetenschap
               </Text>
               <Text style={styles.podcastText}>
-                Eerlijke gesprekken met vroedvrouwen, mama’s, papa’s en buddy’s. Om naar te luisteren onderweg, op de
-                bank of tijdens een slapeloze nacht.
+                Betrouwbare uitleg over gezondheid, van medicatie tijdens de zwangerschap tot de zorg voor je kind. Tik op
+                een aflevering om ze te beluisteren op SoundCloud.
               </Text>
             </View>
             <View style={wide && { flex: 1.6 }}>
@@ -68,7 +60,12 @@ export default function BlogScreen() {
           </Text>
           <View style={[styles.grid, { gap: 22 }]}>
             {ARTICLES.map((a) => (
-              <View key={a.t} style={styles.card}>
+              <Pressable
+                key={a.url}
+                accessibilityRole="link"
+                onPress={() => Linking.openURL(a.url)}
+                style={({ pressed }) => [styles.card, pressed && { opacity: 0.85 }]}
+              >
                 <View style={[styles.cardTop, { backgroundColor: a.bg }]}>
                   <View style={styles.tag}>
                     <Text style={[styles.tagText, { color: a.color }]}>{a.tag}</Text>
@@ -77,11 +74,15 @@ export default function BlogScreen() {
                 <View style={styles.cardBody}>
                   <Text style={styles.cardTitle}>{a.t}</Text>
                   <Text style={styles.cardText}>{a.d}</Text>
-                  <Text style={styles.cardMeta}>{a.min} min leestijd</Text>
+                  <Text style={styles.cardLink}>Lees op {a.source} →</Text>
                 </View>
-              </View>
+              </Pressable>
             ))}
           </View>
+          <Text style={styles.cardText}>
+            Gezondheid en Wetenschap, Opgroeien | Kind en Gezin en het Studiecentrum voor Perinatale Epidemiologie gaven
+            toestemming om hun informatie te gebruiken met bronvermelding.
+          </Text>
         </Container>
       </Reveal>
     </Screen>
@@ -173,10 +174,10 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     color: colors.textMuted,
   },
-  cardMeta: {
-    fontFamily: fonts.medium,
-    fontSize: 13,
-    lineHeight: 20,
-    color: '#6B5F85',
+  cardLink: {
+    fontFamily: fonts.bold,
+    fontSize: 14,
+    lineHeight: 21,
+    color: colors.purpleDark,
   },
 });
