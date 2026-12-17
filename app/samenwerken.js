@@ -1,4 +1,4 @@
-import { View, Text, Linking, StyleSheet, useWindowDimensions } from 'react-native';
+import { View, Text, Pressable, Linking, StyleSheet, useWindowDimensions } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import Screen from '../components/Screen';
@@ -13,9 +13,24 @@ import { common } from '../constants/styles';
 const CONTACT_EMAIL = '';
 
 const PARTNERS = [
-  // TODO: korte beschrijving van Joeri (wie hij is, wat hij doet, hoe hij ons ondersteunt)
-  { name: 'Joeri Vermeulen', ini: 'JV', d: 'Partner van PregnancyBuddy.', bg: colors.purple, fg: colors.white },
-  { name: 'Televitas', ini: 'TV', d: 'Gents e-healthbedrijf voor zorg op afstand, met virtuele consultaties en sensoren die gezondheid en welzijn thuis opvolgen.', bg: '#5FBFA9', fg: colors.navy },
+  {
+    name: 'Joeri Vermeulen',
+    ini: 'JV',
+    role: 'Vroedkunde & onderzoek',
+    d: 'Hoofd van de opleiding vroedkunde aan de Erasmushogeschool Brussel. Doet onderzoek naar het beroep van vroedvrouw en vertegenwoordigt België in de European Midwives Association.',
+    link: { t: 'Onderzoeksprofiel', url: 'https://bsi.brussels/en/researcher/vermeulen-joeri/' },
+    bg: colors.purple,
+    fg: colors.white,
+  },
+  {
+    name: 'Televitas',
+    ini: 'TV',
+    role: 'Technologie voor zorg op afstand',
+    d: 'Gents e-healthbedrijf waarmee zorgverleners patiënten thuis opvolgen. Leverde de technologie voor ‘Zwanger Zonder Zorgen’, een project voor zwangere vrouwen met hoge bloeddruk.',
+    link: { t: 'televitas.com', url: 'https://televitas.com/nl' },
+    bg: '#5FBFA9',
+    fg: colors.navy,
+  },
 ];
 
 const SOURCES = [
@@ -56,21 +71,39 @@ export default function SamenwerkenScreen() {
       {/* PARTNERS */}
       <Reveal style={styles.sectionNoTop}>
         <Container>
-          <View style={[styles.panel, !wide && styles.panelSmall, styles.dark, { gap: 32 }]}>
+          <View style={[styles.panel, !wide && styles.panelSmall, styles.dark, { gap: wide ? 48 : 36 }]}>
             <View style={styles.intro}>
               <Text style={[styles.eyebrow, { color: colors.pinkLight }]}>OFFICIËLE PARTNERS</Text>
               <Text style={[h2, { color: colors.white }]} accessibilityRole="header">Met wie we samenwerken</Text>
             </View>
-            <View style={[{ gap: 22 }, wide && { flexDirection: 'row' }]}>
+            <View style={wide && { flexDirection: 'row' }}>
               {PARTNERS.map((p, i) => (
-                <View key={p.name} style={[styles.partner, wide && styles.partnerWide]}>
-                  <Floating delay={i * 1500} style={[styles.partnerLogo, { backgroundColor: p.bg }]}>
-                    <Text style={[styles.partnerInitials, { color: p.fg }]}>{p.ini}</Text>
-                  </Floating>
-                  <View style={[{ gap: 8 }, wide && { flex: 1 }]}>
-                    <Text style={styles.partnerName}>{p.name}</Text>
-                    <Text style={[styles.cardText, { color: '#D8CFEE' }]}>{p.d}</Text>
+                <View
+                  key={p.name}
+                  style={[
+                    { gap: 20 },
+                    wide && { flex: 1 },
+                    i === 0 && (wide ? { paddingRight: 48 } : { paddingBottom: 36 }),
+                    i > 0 && (wide ? styles.lineLeft : styles.lineTop),
+                  ]}
+                >
+                  <View style={styles.partnerTop}>
+                    <Floating delay={i * 1500} style={[styles.partnerLogo, { backgroundColor: p.bg }]}>
+                      <Text style={[styles.partnerInitials, { color: p.fg }]}>{p.ini}</Text>
+                    </Floating>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={styles.partnerName}>{p.name}</Text>
+                      <Text style={styles.partnerRole}>{p.role}</Text>
+                    </View>
                   </View>
+                  <Text style={[styles.textLg, { color: '#D8CFEE' }]}>{p.d}</Text>
+                  <Pressable
+                    accessibilityRole="link"
+                    onPress={() => Linking.openURL(p.link.url)}
+                    style={({ pressed }) => [styles.partnerLink, pressed && { opacity: 0.6 }]}
+                  >
+                    <Text style={[styles.linkBold, { color: colors.white }]}>{p.link.t} →</Text>
+                  </Pressable>
                 </View>
               ))}
             </View>
@@ -177,34 +210,49 @@ const styles = StyleSheet.create({
     lineHeight: 25,
   },
 
-  // Partners
-  partner: {
-    backgroundColor: colors.navy2,
-    borderRadius: 30,
-    padding: 32,
-    gap: 22,
-  },
-  partnerWide: {
-    flex: 1,
+  // Partners: naast elkaar, met een dunne lijn ertussen
+  partnerTop: {
     flexDirection: 'row',
-    alignItems: 'flex-start',
+    alignItems: 'center',
+    gap: 20,
   },
   partnerLogo: {
-    width: 96,
-    height: 96,
-    borderRadius: 30,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
   partnerInitials: {
     fontFamily: fonts.bold,
-    fontSize: 34,
+    fontSize: 27,
   },
   partnerName: {
     fontFamily: fonts.bold,
     fontSize: 26,
-    lineHeight: 34,
+    lineHeight: 33,
     color: colors.white,
+  },
+  partnerRole: {
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    lineHeight: 24,
+    color: colors.pinkLight,
+  },
+  partnerLink: {
+    alignSelf: 'flex-start',
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  lineLeft: {
+    paddingLeft: 48,
+    borderLeftWidth: 1,
+    borderLeftColor: '#4A3A7A',
+  },
+  lineTop: {
+    paddingTop: 36,
+    borderTopWidth: 1,
+    borderTopColor: '#4A3A7A',
   },
 
   // Bronnen
