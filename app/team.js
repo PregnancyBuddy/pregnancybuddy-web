@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
   // Kaart per teamlid
   card: {
     flexGrow: 1,
+    flexShrink: 1,
     flexBasis: 330,
     backgroundColor: colors.white,
     borderWidth: 1,

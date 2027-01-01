@@ -175,7 +175,7 @@ export default function HomeScreen() {
             eyebrow="BLOG & PODCAST"
             eyebrowColor="#A63F72"
             title="Kennis geeft vertrouwen"
-            text="Artikels en onze podcast Buddy Talks."
+            text="Artikels en podcasts over zwangerschap en gezondheid."
             textColor="#6B3550"
             cta="Lees en luister →"
           />

@@ -54,6 +54,7 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   nav: {
+    maxWidth: '100%',
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 20,
